@@ -10,7 +10,11 @@ def main():
         data = input("Geben Sie die Daten an, die versiegelt werden sollen: ")
         
         kapsel = Zeitkapsel(date_to_open, kapsel_name)
-        kapsel.versiegeln(data)
+        try:
+            kapsel.versiegeln(data)
+        except FileExistsError:
+            print("Die Datei existiert bereits. Bitte wählen Sie einen anderen Namen.")
+            return
         
         print("Die Zeitkapsel wurde erfolgreich versiegelt!")
         print(f"Geheimschlüssel zum Öffnen: {kapsel.get_secret_key()}")

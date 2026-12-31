@@ -21,7 +21,7 @@ class Zeitkapsel:
         
         data_json = json.dumps(data).encode()
         encrypted_data = self.fernet.encrypt(data_json)
-        with open(self.kapsel_name, 'wb') as kapsel_file:
+        with open(self.kapsel_name, 'xb') as kapsel_file:
             kapsel_file.write(encrypted_data)
         self.is_sealed = True
 
